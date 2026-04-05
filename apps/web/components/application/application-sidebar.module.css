@@ -1,0 +1,246 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 352px;
+  flex-shrink: 0;
+  animation: slideInRight 0.5s ease-out 0.2s both;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+}
+
+/* Блок «Срок подачи заявки» — как DeadlineNotificationContainer: ряд, space-between */
+.deadlineCard {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 352px;
+  max-width: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 24px 0 rgba(0, 0, 0, 0.1);
+  min-width: 0;
+}
+
+.deadlineLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.deadlineTitle {
+  font-size: 20px;
+  font-weight: 550;
+  line-height: 20px;
+  letter-spacing: -0.6px;
+  color: #262626;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.timerRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.timerIcon {
+  flex-shrink: 0;
+}
+
+.timerDigits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 16px;
+  letter-spacing: -0.48px;
+  color: #262626;
+}
+
+.timerDigits span {
+  white-space: nowrap;
+}
+
+.cardTitle {
+  font-size: 20px;
+  font-weight: 550;
+  line-height: 20px;
+  letter-spacing: -0.6px;
+  color: #262626;
+  margin: 0 0 16px;
+}
+
+.circularWrap {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.progressArc {
+  transition: stroke-dashoffset 0.8s ease;
+}
+
+/* Плашка этапов — StepsContainer + StepsRow (inline-grid) */
+.stepsCard {
+  width: 352px;
+  max-width: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 24px 0 rgba(0, 0, 0, 0.1);
+  min-width: 0;
+}
+
+.stepsListContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+}
+
+.stepsTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.stepsTitleText {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 550;
+  line-height: 20px;
+  letter-spacing: -0.6px;
+  color: #262626;
+  white-space: nowrap;
+}
+
+/* Step List: uniform gap between all stage rows */
+.stepList {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+}
+
+/* Три зелёные точки под активным этапом — визуальный переход к следующему пункту */
+.stageConnector {
+  margin-left: 5px;
+  padding: 0;
+  line-height: 0;
+}
+
+.connectorDots {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 6px 0 0;
+}
+
+.connectorDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #98da00;
+  flex-shrink: 0;
+}
+
+.stepItemList {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+}
+
+.stepItem {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.stepDot {
+  flex-shrink: 0;
+  display: block;
+}
+
+.labelActive {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 16px;
+  letter-spacing: -0.48px;
+  color: #262626;
+  white-space: nowrap;
+}
+
+.labelInactive {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 350;
+  line-height: 16px;
+  letter-spacing: -0.48px;
+  color: #626262;
+  white-space: nowrap;
+}
+
+.documentsList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.docItem {
+  font-size: 16px;
+  font-weight: 350;
+  line-height: 20px;
+  letter-spacing: -0.48px;
+  color: #626262;
+  padding-left: 12px;
+  border-left: 2px solid transparent;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.docItem:hover {
+  color: #262626;
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 4px;
+}
+
+@media (max-width: 1400px) {
+  .sidebar {
+    display: none;
+  }
+}
